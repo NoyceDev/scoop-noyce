@@ -24,8 +24,8 @@ jobs:
       - name: Install Noyce from this bucket
         shell: pwsh
         run: |
-          scoop bucket add noyce "$env:GITHUB_WORKSPACE"
-          scoop install noyce
+          # Scoop only adds buckets from Git URLs; install this checkout's manifest directly.
+          scoop install "$env:GITHUB_WORKSPACE\bucket\noyce.json"
           if ($LASTEXITCODE -ne 0) { throw "scoop install failed" }
           $app = "$env:LOCALAPPDATA\Programs\Noyce"
           if (-not (Test-Path "$app\noyce-desktop.exe")) { throw "Noyce desktop app not installed" }
