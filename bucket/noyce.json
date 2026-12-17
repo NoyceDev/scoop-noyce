@@ -1,0 +1,47 @@
+{
+  "version": "2.3.2",
+  "description": "Noyce, the open-source Agentic Development Environment",
+  "homepage": "https://noyce.dev",
+  "license": "Apache-2.0",
+  "notes": "Noyce is installed for your account in %LOCALAPPDATA%\\Programs\\Noyce and updates itself. Start it from the Start menu, or run noyce in a new terminal.",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/NoyceDev/noyce/releases/download/v2.3.2/Noyce-Setup.exe#/setup.exe",
+      "hash": "1acd00c65eaf955c99443798a3f293291480995444533bd82b230be7fd2826a8"
+    },
+    "arm64": {
+      "url": "https://github.com/NoyceDev/noyce/releases/download/v2.3.2/Noyce-Setup-arm64.exe#/setup.exe",
+      "hash": "00413f6cd52c815aeb41f504222265c528efbe6dce312ca0581562830d790f22"
+    }
+  },
+  "installer": {
+    "script": [
+      "$process = Start-Process -FilePath \"$dir\\setup.exe\" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru",
+      "if ($process.ExitCode -ne 0) { throw \"Noyce setup exited with $($process.ExitCode)\" }"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$key = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{6F1D2C1E-5B0A-4C8E-9C1E-3A7D9B2E4F10}_is1'",
+      "$command = (Get-ItemProperty -Path $key -ErrorAction SilentlyContinue).UninstallString",
+      "if ($command) { Start-Process -FilePath ($command.Trim('\"')) -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait }"
+    ]
+  },
+  "checkver": {
+    "github": "https://github.com/NoyceDev/noyce"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/NoyceDev/noyce/releases/download/v$version/Noyce-Setup.exe#/setup.exe"
+      },
+      "arm64": {
+        "url": "https://github.com/NoyceDev/noyce/releases/download/v$version/Noyce-Setup-arm64.exe#/setup.exe"
+      }
+    },
+    "hash": {
+      "url": "https://github.com/NoyceDev/noyce/releases/download/v$version/SHA256SUMS",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    }
+  }
+}
