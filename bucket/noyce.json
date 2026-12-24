@@ -1,17 +1,17 @@
 {
-  "version": "2.4.3",
+  "version": "2.5.0",
   "description": "Noyce, the open-source Agentic Development Environment",
   "homepage": "https://noyce.dev",
   "license": "Apache-2.0",
   "notes": "Noyce is installed for your account in %LOCALAPPDATA%\\Programs\\Noyce and updates itself. Start it from the Start menu, or run noyce in a new terminal.",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/NoyceDev/noyce/releases/download/v2.4.3/Noyce-Setup.exe#/setup.exe",
-      "hash": "a9f4a224a82c5896fcd3937d17184834829bf2f59e820f4b13eb6c968da704ac"
+      "url": "https://github.com/NoyceDev/noyce/releases/download/v2.5.0/Noyce-Setup.exe#/setup.exe",
+      "hash": "ac7acfa9e660c6bbe3f2b7fc525bbc93f37788614bef2dde4244ec3d2182cd97"
     },
     "arm64": {
-      "url": "https://github.com/NoyceDev/noyce/releases/download/v2.4.3/Noyce-Setup-arm64.exe#/setup.exe",
-      "hash": "3d810eb8b4d428f7c5bed40e12a9b150d455eafe2e35d636fb9c375eea018c40"
+      "url": "https://github.com/NoyceDev/noyce/releases/download/v2.5.0/Noyce-Setup-arm64.exe#/setup.exe",
+      "hash": "8f3f43b41c95a2451e5dd4a58dc2d4522ca6d8a5db76120f8a745aa693f1c39e"
     }
   },
   "installer": {
